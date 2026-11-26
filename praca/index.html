@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praca dla lekarza dentysty we Wrocławiu - Everident</title>
+<meta name="description" content="Nowa klinika stomatologiczna Everident w centrum Wrocławia szuka lekarzy dentystów. Sześć krótkich pytań - zajmie minutę.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#03105B;--navy-ink:#000B58;--teal:#26C6DA;--teal-soft:#5CE9FE;
+  --field:#DCEEF4;--field-2:#C9E6EF;--muted:#4B5563}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--field);color:var(--navy);
+  line-height:1.4;-webkit-font-smoothing:antialiased;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;padding:14px 14px 30px}
+
+header{width:100%;max-width:720px;background:rgba(255,255,255,.78);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.6);border-radius:999px;
+  box-shadow:0 10px 30px -12px rgba(3,16,91,.2);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  height:60px;padding:0 16px;flex:0 0 auto}
+header img{height:28px;display:block}
+.hdr-left{display:flex;align-items:center;gap:10px;min-width:0}
+.homebtn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;
+  color:var(--muted);text-decoration:none;background:var(--field);padding:8px 13px;
+  border-radius:999px;white-space:nowrap;transition:background .14s,color .14s}
+.homebtn:hover{background:var(--field-2);color:var(--navy)}
+.homebtn svg{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;
+  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:360px){.homebtn{font-size:12.5px;padding:7px 11px}header{padding:0 12px}}
+.langsw{display:flex;align-items:center;gap:8px}
+.langsw a{display:block;line-height:0;opacity:.45;transition:opacity .15s ease,transform .15s ease}
+.langsw a:hover{opacity:.8}
+.langsw a.on{opacity:1;transform:scale(1.06)}
+.langsw svg{display:block;width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(3,16,91,.14)}
+
+.card{width:100%;max-width:720px;background:#fff;border-radius:30px;
+  padding:clamp(24px,4vw,44px);margin-top:22px;box-shadow:0 26px 60px -30px rgba(3,16,91,.3)}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+h1{font-size:clamp(25px,3.6vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.sub{color:var(--muted);font-size:15.5px;font-weight:500;margin-top:10px;line-height:1.5}
+
+.qbar{height:5px;background:rgba(3,16,91,.1);border-radius:5px;overflow:hidden;margin-top:26px}
+.qbar-fill{height:100%;width:0;background:var(--teal);border-radius:5px;transition:width .28s ease}
+.qcount{font-size:13px;font-weight:700;color:var(--muted);margin:11px 0 22px;
+  font-variant-numeric:tabular-nums}
+
+.qstep{display:none}
+.qstep.on{display:block;animation:qin .26s cubic-bezier(.16,1,.3,1)}
+@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.qq{font-size:clamp(20px,2.6vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.18}
+.qhint{font-size:13.5px;color:var(--muted);margin-top:8px;font-weight:500}
+
+input[type=text],input[type=tel],textarea{width:100%;font-family:inherit;font-size:16px;
+  font-weight:600;padding:16px 18px;border:2px solid rgba(3,16,91,.12);border-radius:14px;
+  background:#fff;color:var(--navy);margin-top:18px}
+input::placeholder,textarea::placeholder{color:rgba(3,16,91,.32);font-weight:500}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--teal)}
+
+.radios{display:grid;gap:9px;margin-top:18px}
+.radios label{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;
+  background:var(--field);border-radius:15px;padding:15px 18px;cursor:pointer;
+  border:2px solid transparent;transition:.14s}
+.radios label:hover{border-color:rgba(38,198,218,.55)}
+.radios label:has(input:checked){background:var(--teal);border-color:var(--teal)}
+.radios input{accent-color:var(--navy);width:19px;height:19px;flex:0 0 auto}
+
+.err{color:#BA1A1A;font-size:13px;font-weight:700;margin-top:9px;display:none}
+
+.qnav{display:flex;align-items:center;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);
+  color:#fff;font-weight:800;font-size:16px;padding:16px 30px;border-radius:999px;
+  text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:.14s;flex:1}
+.btn:hover{background:var(--navy-ink)}
+.btn:disabled{opacity:.6;cursor:default}
+.qback{background:none;border:0;color:var(--muted);font-family:inherit;font-weight:700;
+  font-size:15px;cursor:pointer;padding:12px 2px;flex:0 0 auto;transition:color .14s}
+.qback:hover{color:var(--navy)}
+
+.note{font-size:12.5px;color:var(--muted);margin-top:16px;font-weight:500;line-height:1.5}
+.note a{color:var(--navy)}
+.ok{display:none;text-align:center;padding:26px 4px 6px}
+.ok h2{font-size:clamp(23px,3vw,30px);font-weight:800;letter-spacing:-.03em}
+.ok p{color:var(--muted);font-size:16px;font-weight:500;margin-top:10px}
+.ok a{display:inline-block;margin-top:24px}
+.backlink{display:inline-block;margin-top:20px;font-size:14px;font-weight:700;
+  color:var(--muted);text-decoration:none}
+.backlink:hover{color:var(--navy)}
+
+.perks{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.perks span{font-size:12.5px;font-weight:700;background:var(--field);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+@media(max-width:520px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px;
+  background:var(--field);border-radius:15px;padding:14px 16px;cursor:pointer;
+  border:2px solid transparent;transition:.14s}
+.checks label:hover{border-color:rgba(38,198,218,.55)}
+.checks label:has(input:checked){background:var(--teal);border-color:var(--teal)}
+.checks input{accent-color:var(--navy);width:19px;height:19px;flex:0 0 auto}
+.qsub{font-size:15px;font-weight:800;margin-top:24px}
+.radios.row{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.radios.row{grid-template-columns:1fr}}
+.uaLink{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+.uaLink:hover{color:var(--navy)}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2244023079681248');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<header>
+  <div class="hdr-left">
+    <img src="/img/everident-logo.svg" alt="Everident">
+  </div>
+  <a class="uaLink" href="/anketa/" title="Анкета українською">Українською</a>
+</header>
+
+<main class="card">
+  <div id="head">
+    <span class="eyebrow">Everident · Wrocław centrum</span>
+    <h1>Praca dla lekarza dentysty we Wrocławiu</h1>
+    <p class="sub">Otwieramy nową klinikę stomatologiczną w centrum Wrocławia. Sześć krótkich pytań - zajmie minutę.</p>
+    <div class="perks"><span>Stały napływ pacjentów</span><span>Asysta przy fotelu</span><span>Elastyczny grafik</span><span>Zespół PL · UA · BY</span></div>
+  </div>
+
+  <form id="lead" novalidate>
+    <div class="qbar"><div class="qbar-fill" id="qfill"></div></div>
+    <div class="qcount"><span id="qnow">1</span> / <span id="qtotal">6</span></div>
+
+    <div class="qstep" data-v="status">
+      <div class="qq">Jaki jest Twój status zawodowy?</div>
+      <div class="radios">
+        <label><input type="radio" name="status" value="Lekarz dentysta z PWZ"><span>Lekarz dentysta z PWZ</span></label>
+        <label><input type="radio" name="status" value="Staż podyplomowy"><span>Staż podyplomowy</span></label>
+        <label><input type="radio" name="status" value="Inne stanowisko"><span>Inne stanowisko</span></label>
+      </div>
+      <div class="err" id="e_status">Wybierz jedną z opcji</div>
+    </div>
+
+    <div class="qstep" data-v="scope">
+      <div class="qq">Czym się zajmujesz?</div>
+      <div class="qhint">Możesz zaznaczyć kilka</div>
+      <div class="checks">
+        <label><input type="checkbox" name="scope" value="Stomatologia zachowawcza"><span>Stomatologia zachowawcza</span></label>
+        <label><input type="checkbox" name="scope" value="Endodoncja"><span>Endodoncja</span></label>
+        <label><input type="checkbox" name="scope" value="Protetyka"><span>Protetyka</span></label>
+        <label><input type="checkbox" name="scope" value="Chirurgia"><span>Chirurgia</span></label>
+        <label><input type="checkbox" name="scope" value="Implantologia"><span>Implantologia</span></label>
+        <label><input type="checkbox" name="scope" value="Ortodoncja"><span>Ortodoncja</span></label>
+        <label><input type="checkbox" name="scope" value="Stomatologia dziecięca"><span>Stomatologia dziecięca</span></label>
+        <label><input type="checkbox" name="scope" value="Periodontologia"><span>Periodontologia</span></label>
+      </div>
+      <div class="err" id="e_scope">Zaznacz przynajmniej jedną opcję</div>
+    </div>
+
+    <div class="qstep" data-v="exp">
+      <div class="qq">Ile lat pracujesz w zawodzie?</div>
+      <div class="radios">
+        <label><input type="radio" name="exp" value="Do 2 lat"><span>Do 2 lat</span></label>
+        <label><input type="radio" name="exp" value="3-5 lat"><span>3-5 lat</span></label>
+        <label><input type="radio" name="exp" value="6-10 lat"><span>6-10 lat</span></label>
+        <label><input type="radio" name="exp" value="Ponad 10 lat"><span>Ponad 10 lat</span></label>
+      </div>
+      <div class="err" id="e_exp">Wybierz jedną z opcji</div>
+    </div>
+
+    <div class="qstep" data-v="avail">
+      <div class="qq">Ile dni w tygodniu chcesz u nas pracować?</div>
+      <div class="radios row">
+        <label><input type="radio" name="days" value="1 dzień"><span>1 dzień</span></label>
+        <label><input type="radio" name="days" value="2-3 dni"><span>2-3 dni</span></label>
+        <label><input type="radio" name="days" value="4-5 dni"><span>4-5 dni</span></label>
+      </div>
+      <div class="qsub">Od kiedy?</div>
+      <div class="radios row">
+        <label><input type="radio" name="start" value="Od zaraz"><span>Od zaraz</span></label>
+        <label><input type="radio" name="start" value="Za 1-3 miesiące"><span>Za 1-3 miesiące</span></label>
+        <label><input type="radio" name="start" value="Później"><span>Później</span></label>
+      </div>
+      <div class="err" id="e_avail">Zaznacz liczbę dni i termin</div>
+    </div>
+
+    <div class="qstep" data-v="name">
+      <div class="qq">Imię i nazwisko</div>
+      <input type="text" id="f_name" autocomplete="name" placeholder="Anna Kowalska">
+      <div class="err" id="e_name">Podaj imię i nazwisko</div>
+    </div>
+
+    <div class="qstep" data-v="phone">
+      <div class="qq">Numer telefonu</div>
+      <div class="qhint">Oddzwonimy w ciągu 24 godzin</div>
+      <input type="tel" id="f_phone" autocomplete="tel" placeholder="+48 000 000 000">
+      <div class="err" id="e_phone">Podaj numer telefonu</div>
+    </div>
+
+    <div class="qnav">
+      <button type="button" class="qback" id="qback">Wstecz</button>
+      <button type="button" class="btn" id="qnext">Dalej</button>
+      <button type="submit" class="btn" id="submit" style="display:none">Wyślij</button>
+    </div>
+    <div class="note">Warunki współpracy ustalamy indywidualnie na rozmowie.</div>
+    <div class="note" style="opacity:.8">Wysyłając formularz, przekazujesz swoje dane, abyśmy mogli skontaktować się w sprawie współpracy. Przetwarzamy je zgodnie z <a href="/polityka/" target="_blank">Polityką prywatności</a>.</div>
+  </form>
+
+  <div class="ok" id="ok">
+    <h2>Dziękujemy, zgłoszenie dotarło</h2>
+    <p>Zadzwonimy w ciągu 24 godzin.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* UTM: мітки з реклами -> localStorage -> поле «Джерело» */
+  var LS='ev_praca_src';
+  function saveSrc(){
+    var p=new URLSearchParams(location.search),got={};
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){
+      if(p.get(k)) got[k]=p.get(k);});
+    if(!got.utm_source){
+      if(p.get('fbclid')) got.utm_source='facebook';
+      else if(p.get('gclid')) got.utm_source='google';}
+    if(Object.keys(got).length){try{localStorage.setItem(LS,JSON.stringify(got));}catch(e){}return got;}
+    try{return JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){return {};}
+  }
+  var SRC=saveSrc();
+  function sourceLabel(){
+    if(!SRC.utm_source) return 'Praca PL';
+    var s=SRC.utm_source+(SRC.utm_medium?' / '+SRC.utm_medium:'');
+    if(SRC.utm_campaign)s+=' · '+SRC.utm_campaign;
+    if(SRC.utm_content)s+=' · '+SRC.utm_content;
+    return s;
+  }
+
+  /* Та сама Google-форма, що й партнерська анкета: Форма -> таблиця «DSO - Заявки» -> Telegram.
+     Скрипт відрізняє цю воронку за полем goal, що починається з «Вакансія PL». */
+  var ACTION='https://docs.google.com/forms/d/e/1FAIpQLSesikXkIv3Kl4gfD_BkgpYMx5gLlZcwsjRFdM9oKVbaGPK5kA/formResponse';
+  var E={name:'entry.1320096200',phone:'entry.1132582372',city:'entry.1747793796',
+         pwz:'entry.1873910576',q:'entry.984965845',src:'entry.1781395167',lang:'entry.2045558235',
+         goal:'entry.283112391',kind:'entry.1898797617',step:'entry.1651937491'};
+  var GOAL='Вакансія PL · Wrocław', CITY='Wrocław';
+  var form=document.getElementById('lead');
+  function show(id,on){document.getElementById(id).style.display=on?'block':'none';}
+  function val(id){return document.getElementById(id).value.trim();}
+  function picked(nm){var r=form.querySelector('input[name='+nm+']:checked');return r?r.value:'';}
+  function scope(){return [].slice.call(form.querySelectorAll('input[name=scope]:checked')).map(function(c){return c.value;});}
+
+  var STEPS=[].slice.call(form.querySelectorAll('.qstep'));
+  var cur=0, qnext=document.getElementById('qnext'), qback=document.getElementById('qback'),
+      qfill=document.getElementById('qfill'), qnow=document.getElementById('qnow'),
+      sendBtn=document.getElementById('submit');
+  document.getElementById('qtotal').textContent=STEPS.length;
+
+  function okStep(i){
+    var v=STEPS[i].getAttribute('data-v');
+    if(v==='status') return !!picked('status');
+    if(v==='scope')  return scope().length>0;
+    if(v==='exp')    return !!picked('exp');
+    if(v==='avail')  return !!picked('days')&&!!picked('start');
+    if(v==='name')   return !!val('f_name');
+    if(v==='phone')  return val('f_phone').replace(/\D/g,'').length>=9;
+    return true;
+  }
+  function errOf(i){return 'e_'+STEPS[i].getAttribute('data-v');}
+  function paint(){
+    STEPS.forEach(function(s,i){s.classList.toggle('on',i===cur);});
+    qnow.textContent=cur+1;
+    qfill.style.width=Math.round((cur+1)/STEPS.length*100)+'%';
+    qback.style.visibility=cur?'visible':'hidden';
+    var last=cur===STEPS.length-1;
+    qnext.style.display=last?'none':'';
+    sendBtn.style.display=last?'':'none';
+    var inp=STEPS[cur].querySelector('input[type=text],input[type=tel]');
+    if(inp) setTimeout(function(){try{inp.focus({preventScroll:true});}catch(e){inp.focus();}},60);
+    trackStep(cur);
+  }
+  function go(d){
+    if(d>0){
+      var e=errOf(cur);
+      if(!okStep(cur)){ show(e,true); return; }
+      show(e,false);
+    }
+    cur=Math.max(0,Math.min(STEPS.length-1,cur+d));
+    paint();
+  }
+  qnext.addEventListener('click',function(){go(1);});
+  qback.addEventListener('click',function(){go(-1);});
+  form.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();go(1);} });
+  /* одиночний вибір - переходимо далі сам */
+  ['status','exp'].forEach(function(nm){
+    [].slice.call(form.querySelectorAll('input[name='+nm+']')).forEach(function(r){
+      r.addEventListener('change',function(){show('e_'+nm,false);setTimeout(function(){go(1);},200);});
+    });
+  });
+  ['days','start'].forEach(function(nm){
+    [].slice.call(form.querySelectorAll('input[name='+nm+']')).forEach(function(r){
+      r.addEventListener('change',function(){
+        if(picked('days')&&picked('start')){show('e_avail',false);setTimeout(function(){go(1);},200);}
+      });
+    });
+  });
+  [].slice.call(form.querySelectorAll('input[name=scope]')).forEach(function(c){
+    c.addEventListener('change',function(){show('e_scope',false);});
+  });
+
+  /* --- трекінг кроків і часткова заявка --- */
+  var SENT=false, PARTIAL_SENT=false, maxStep=0, seen={}, PKEY='ev_praca_partial';
+  function stepName(i){return STEPS[i].getAttribute('data-v');}
+  function stepLabel(i){return (i+1)+'/'+STEPS.length+' - '+stepName(i);}
+  function trackStep(i){
+    if(i>maxStep) maxStep=i;
+    if(seen[i]) return;
+    seen[i]=1;
+    if(window.fbq) fbq('trackCustom','AnketaStep',
+      {step:i+1,total:STEPS.length,step_name:stepName(i),language:'pl',funnel:'praca_pl'});
+  }
+
+  function answers(){
+    return {status:picked('status'),scope:scope(),exp:picked('exp'),days:picked('days'),
+            start:picked('start'),name:val('f_name'),phone:val('f_phone')};
+  }
+  function anything(d){return !!(d.status||d.scope.length||d.exp||d.days||d.name||d.phone);}
+  function details(d){
+    var p=[];
+    if(d.scope.length) p.push('Zakres: '+d.scope.join(', '));
+    if(d.exp)   p.push('Doświadczenie: '+d.exp);
+    if(d.days)  p.push('Dni: '+d.days);
+    if(d.start) p.push('Start: '+d.start);
+    return p.join(' | ');
+  }
+  function buildFD(d,kind,step){
+    var fd=new FormData();
+    fd.append(E.goal,GOAL);fd.append(E.pwz,d.status);fd.append(E.city,CITY);
+    fd.append(E.name,d.name);fd.append(E.phone,d.phone);fd.append(E.q,details(d));
+    fd.append(E.src,sourceLabel());fd.append(E.lang,'pl');
+    fd.append(E.kind,kind);fd.append(E.step,step);
+    return fd;
+  }
+
+  function sendPartial(){
+    if(SENT||PARTIAL_SENT) return;
+    var d=answers();
+    if(!anything(d)) return;
+    try{
+      if(sessionStorage.getItem(PKEY)==='1'){PARTIAL_SENT=true;return;}
+      sessionStorage.setItem(PKEY,'1');
+    }catch(e){}
+    PARTIAL_SENT=true;
+    var fd=buildFD(d,'Часткова',stepLabel(maxStep));
+    var ok=false;
+    try{ok=!!(navigator.sendBeacon&&navigator.sendBeacon(ACTION,fd));}catch(e){}
+    if(!ok){try{fetch(ACTION,{method:'POST',mode:'no-cors',body:fd,keepalive:true});}catch(e){}}
+    if(window.fbq) fbq('trackCustom','AnketaPartial',
+      {step:maxStep+1,step_name:stepName(maxStep),has_phone:d.phone?1:0,language:'pl',funnel:'praca_pl'});
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden') sendPartial();
+  });
+  window.addEventListener('pagehide',sendPartial);
+
+  paint();
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    for(var i=0;i<STEPS.length;i++){
+      if(!okStep(i)){ cur=i; paint(); show(errOf(i),true); return; }
+    }
+    SENT=true;
+    var fd=buildFD(answers(),'Повна',stepLabel(STEPS.length-1));
+    /* Lead шлемо ДО запиту у форму (у вбудованих браузерах FB/IG .then() міг не дочекатись) */
+    var eid='ev_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+    if(window.fbq)fbq('track','Lead',{content_name:'Everident praca PL',
+      content_category:'vacancy_pl',language:'pl'},{eventID:eid});
+
+    sendBtn.disabled=true;sendBtn.textContent='Wysyłamy…';
+    fetch(ACTION,{method:'POST',mode:'no-cors',body:fd,keepalive:true}).catch(function(){}).then(function(){
+      form.style.display='none';
+      document.getElementById('head').style.display='none';
+      document.getElementById('ok').style.display='block';
+      window.scrollTo(0,0);});
+  });
+})();
+</script>
+</body>
+</html>
