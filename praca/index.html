@@ -93,8 +93,6 @@ input:focus,textarea:focus{outline:0;border-color:var(--teal)}
   color:var(--muted);text-decoration:none}
 .backlink:hover{color:var(--navy)}
 
-.perks{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.perks span{font-size:12.5px;font-weight:700;background:var(--field);border-radius:999px;padding:7px 12px;white-space:nowrap}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
 @media(max-width:520px){.checks{grid-template-columns:1fr}}
 .checks label{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px;
@@ -140,13 +138,12 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
   <div id="head">
     <span class="eyebrow">Everident · Wrocław centrum</span>
     <h1>Praca dla lekarza dentysty we Wrocławiu</h1>
-    <p class="sub">Otwieramy nową klinikę stomatologiczną w centrum Wrocławia. Sześć krótkich pytań - zajmie minutę.</p>
-    <div class="perks"><span>Stały napływ pacjentów</span><span>Asysta przy fotelu</span><span>Elastyczny grafik</span><span>Zespół PL · UA · BY</span></div>
+    <p class="sub">Otwieramy nową klinikę stomatologiczną w centrum Wrocławia. Pięć krótkich pytań - zajmie minutę.</p>
   </div>
 
   <form id="lead" novalidate>
     <div class="qbar"><div class="qbar-fill" id="qfill"></div></div>
-    <div class="qcount"><span id="qnow">1</span> / <span id="qtotal">6</span></div>
+    <div class="qcount"><span id="qnow">1</span> / <span id="qtotal">5</span></div>
 
     <div class="qstep" data-v="status">
       <div class="qq">Jaki jest Twój status zawodowy?</div>
@@ -156,6 +153,14 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
         <label><input type="radio" name="status" value="Inne stanowisko"><span>Inne stanowisko</span></label>
       </div>
       <div class="err" id="e_status">Wybierz jedną z opcji</div>
+    </div>
+
+    <div class="qstep" data-v="contact">
+      <div class="qq">Jak możemy się z Tobą skontaktować?</div>
+      <div class="qhint">Oddzwonimy w ciągu 24 godzin</div>
+      <input type="text" id="f_name" autocomplete="name" placeholder="Imię i nazwisko">
+      <input type="tel" id="f_phone" autocomplete="tel" placeholder="Telefon: +48 000 000 000" style="margin-top:10px">
+      <div class="err" id="e_contact">Podaj imię i numer telefonu</div>
     </div>
 
     <div class="qstep" data-v="scope">
@@ -199,19 +204,6 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
         <label><input type="radio" name="start" value="Później"><span>Później</span></label>
       </div>
       <div class="err" id="e_avail">Zaznacz liczbę dni i termin</div>
-    </div>
-
-    <div class="qstep" data-v="name">
-      <div class="qq">Imię i nazwisko</div>
-      <input type="text" id="f_name" autocomplete="name" placeholder="Anna Kowalska">
-      <div class="err" id="e_name">Podaj imię i nazwisko</div>
-    </div>
-
-    <div class="qstep" data-v="phone">
-      <div class="qq">Numer telefonu</div>
-      <div class="qhint">Oddzwonimy w ciągu 24 godzin</div>
-      <input type="tel" id="f_phone" autocomplete="tel" placeholder="+48 000 000 000">
-      <div class="err" id="e_phone">Podaj numer telefonu</div>
     </div>
 
     <div class="qnav">
@@ -263,6 +255,7 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
   function show(id,on){document.getElementById(id).style.display=on?'block':'none';}
   function val(id){return document.getElementById(id).value.trim();}
   function picked(nm){var r=form.querySelector('input[name='+nm+']:checked');return r?r.value:'';}
+  function phoneOk(){return val('f_phone').replace(/\D/g,'').length>=9;}
   function scope(){return [].slice.call(form.querySelectorAll('input[name=scope]:checked')).map(function(c){return c.value;});}
 
   var STEPS=[].slice.call(form.querySelectorAll('.qstep'));
@@ -277,8 +270,7 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
     if(v==='scope')  return scope().length>0;
     if(v==='exp')    return !!picked('exp');
     if(v==='avail')  return !!picked('days')&&!!picked('start');
-    if(v==='name')   return !!val('f_name');
-    if(v==='phone')  return val('f_phone').replace(/\D/g,'').length>=9;
+    if(v==='contact') return !!val('f_name')&&phoneOk();
     return true;
   }
   function errOf(i){return 'e_'+STEPS[i].getAttribute('data-v');}
@@ -302,10 +294,16 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
     }
     cur=Math.max(0,Math.min(STEPS.length-1,cur+d));
     paint();
+    if(d>0) saveProgress(false);
   }
   qnext.addEventListener('click',function(){go(1);});
   qback.addEventListener('click',function(){go(-1);});
-  form.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();go(1);} });
+  form.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    e.preventDefault();
+    if(e.target.id==='f_name'&&!phoneOk()){document.getElementById('f_phone').focus();return;}
+    go(1);
+  });
   /* одиночний вибір - переходимо далі сам */
   ['status','exp'].forEach(function(nm){
     [].slice.call(form.querySelectorAll('input[name='+nm+']')).forEach(function(r){
@@ -324,7 +322,7 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
   });
 
   /* --- трекінг кроків і часткова заявка --- */
-  var SENT=false, PARTIAL_SENT=false, maxStep=0, seen={}, PKEY='ev_praca_partial';
+  var SENT=false, maxStep=0, seen={}, PKEY='ev_praca_partial';
   function stepName(i){return STEPS[i].getAttribute('data-v');}
   function stepLabel(i){return (i+1)+'/'+STEPS.length+' - '+stepName(i);}
   function trackStep(i){
@@ -357,26 +355,38 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
     return fd;
   }
 
-  function sendPartial(){
-    if(SENT||PARTIAL_SENT) return;
+  /* Автозапис. Щойно є телефон, кожен крок уперед дописує заявку: скрипт у таблиці
+     тримає ОДИН рядок на номер і оновлює в ньому «Крок зупинки» і відповіді.
+     Без телефону - один запис на сесію, коли людина закриває сторінку. */
+  var lastSent='';
+  function post(fd,beacon){
+    var ok=false;
+    if(beacon){try{ok=!!(navigator.sendBeacon&&navigator.sendBeacon(ACTION,fd));}catch(e){}}
+    if(!ok){try{fetch(ACTION,{method:'POST',mode:'no-cors',body:fd,keepalive:true}).catch(function(){});}catch(e){}}
+  }
+  function saveProgress(leaving){
+    if(SENT) return;
     var d=answers();
     if(!anything(d)) return;
-    try{
-      if(sessionStorage.getItem(PKEY)==='1'){PARTIAL_SENT=true;return;}
-      sessionStorage.setItem(PKEY,'1');
-    }catch(e){}
-    PARTIAL_SENT=true;
-    var fd=buildFD(d,'Часткова',stepLabel(maxStep));
-    var ok=false;
-    try{ok=!!(navigator.sendBeacon&&navigator.sendBeacon(ACTION,fd));}catch(e){}
-    if(!ok){try{fetch(ACTION,{method:'POST',mode:'no-cors',body:fd,keepalive:true});}catch(e){}}
-    if(window.fbq) fbq('trackCustom','AnketaPartial',
-      {step:maxStep+1,step_name:stepName(maxStep),has_phone:d.phone?1:0,language:'pl',funnel:'praca_pl'});
+    var hasPhone=phoneOk();
+    if(!hasPhone){
+      if(!leaving) return;
+      try{
+        if(sessionStorage.getItem(PKEY)==='1') return;
+        sessionStorage.setItem(PKEY,'1');
+      }catch(e){}
+    }
+    var step=stepLabel(maxStep), sig=step+'|'+JSON.stringify(d);
+    if(sig===lastSent) return;
+    lastSent=sig;
+    post(buildFD(d,'Часткова',step),leaving);
+    if(window.fbq&&leaving) fbq('trackCustom','AnketaPartial',
+      {step:maxStep+1,step_name:stepName(maxStep),has_phone:hasPhone?1:0,language:'pl',funnel:'praca_pl'});
   }
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='hidden') sendPartial();
+    if(document.visibilityState==='hidden') saveProgress(true);
   });
-  window.addEventListener('pagehide',sendPartial);
+  window.addEventListener('pagehide',function(){saveProgress(true);});
 
   paint();
 
