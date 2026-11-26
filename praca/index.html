@@ -317,6 +317,9 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
       });
     });
   });
+  ['f_name','f_phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',function(){show('e_contact',false);});
+  });
   [].slice.call(form.querySelectorAll('input[name=scope]')).forEach(function(c){
     c.addEventListener('change',function(){show('e_scope',false);});
   });
