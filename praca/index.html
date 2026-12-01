@@ -155,6 +155,14 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
       <div class="err" id="e_status">Wybierz jedną z opcji</div>
     </div>
 
+    <div class="qstep" data-v="contact">
+      <div class="qq">Jak możemy się z Tobą skontaktować?</div>
+      <div class="qhint">Oddzwonimy w ciągu 24 godzin</div>
+      <input type="text" id="f_name" autocomplete="name" placeholder="Imię i nazwisko">
+      <input type="tel" id="f_phone" autocomplete="tel" placeholder="Telefon: +48 000 000 000" style="margin-top:10px">
+      <div class="err" id="e_contact">Podaj imię i numer telefonu</div>
+    </div>
+
     <div class="qstep" data-v="scope">
       <div class="qq">Czym się zajmujesz?</div>
       <div class="qhint">Możesz zaznaczyć kilka</div>
@@ -196,14 +204,6 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
         <label><input type="radio" name="start" value="Później"><span>Później</span></label>
       </div>
       <div class="err" id="e_avail">Zaznacz liczbę dni i termin</div>
-    </div>
-
-    <div class="qstep" data-v="contact">
-      <div class="qq">Ostatni krok - jak możemy się z Tobą skontaktować?</div>
-      <div class="qhint">Oddzwonimy w ciągu 24 godzin</div>
-      <input type="text" id="f_name" autocomplete="name" placeholder="Imię i nazwisko">
-      <input type="tel" id="f_phone" autocomplete="tel" placeholder="Telefon: +48 000 000 000" style="margin-top:10px">
-      <div class="err" id="e_contact">Podaj imię i numer telefonu</div>
     </div>
 
     <div class="qnav">
@@ -302,7 +302,6 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
     if(e.key!=='Enter') return;
     e.preventDefault();
     if(e.target.id==='f_name'&&!phoneOk()){document.getElementById('f_phone').focus();return;}
-    if(cur===STEPS.length-1){sendBtn.click();return;}
     go(1);
   });
   /* одиночний вибір - переходимо далі сам */
@@ -359,9 +358,8 @@ src="https://www.facebook.com/tr?id=2244023079681248&ev=PageView&noscript=1"
     return fd;
   }
 
-  /* Автозапис. Контакт - останній крок (з 28.11.2026, бо 7 з 8 кидали анкету на телефоні,
-     коли він був другим). Якщо телефон введено, але «Wyślij» не натиснуто, при закритті
-     сторінки йде часткова заявка з телефоном: скрипт у таблиці тримає ОДИН рядок на номер.
+  /* Автозапис. Щойно є телефон, кожен крок уперед дописує заявку: скрипт у таблиці
+     тримає ОДИН рядок на номер і оновлює в ньому «Крок зупинки» і відповіді.
      Без телефону - один запис на сесію, коли людина закриває сторінку. */
   var lastSent='';
   function post(fd,beacon){
